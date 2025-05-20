@@ -10,11 +10,54 @@ Sistem autentikasi menggunakan JSON Web Token (JWT) dengan skema Bearer. Setiap 
 
 ## Get Access Token
 
-```http
-POST /login```
+```bash
+http
+POST /login
+```
 
-## Request Body:
-```{
+### Request Body:
+
+```bash
+{
   "username": "your_username",
   "password": "your_password"
-}```
+}
+```
+
+#### Response Success (200 OK):
+```bash
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": 1,
+    "username": "admin",
+    "role": "admin"
+  }
+}
+```
+
+#### Response Error (400 Bad Request):
+
+```bash
+{
+  "error": "Validation Error",
+  "message": "kombinasi username/password salah"
+}
+```
+## Menggunakan Token
+Tambahkan header berikut ke setiap request:
+
+```bash
+Authorization: Bearer <your_token>
+```
+Contoh:
+
+```bash
+curl -X GET "https://api.example.com/v1/users/me" \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+## Token Expiration
+Token akan kadaluarsa setelah 8 jam. Untuk memperpanjang sesi, user harus login ulang.
+
+
+
