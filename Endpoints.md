@@ -118,7 +118,7 @@ PUT /books/{book_id}
 }
 ```
 #### Contoh cURL
-```markdown
+```bash
 curl -X PUT "https://api.example.com/v1/books/1" \
   -H "Authorization: Bearer ADMIN_TOKEN" \
   -H "Content-Type: application/json" \
@@ -175,8 +175,142 @@ PATCH /books/{book_id}/stock
 {
   "quantity": 5
 }
+```
 Possible Errors:
 
 * 400 Validation Error: Quantity bukan integer
 * 404 Not Found: Buku tidak ada
 
+## 📥 Loans
+
+### 1. Create Loan (Pinjam Buku)
+```http
+POST /peminjaman
+```
+Role Required: User/Admin
+Request Body:
+```json
+{
+  "book_id": 1,
+  "user_id": 5  // (Opsional, Admin only)
+}
+```
+Validasi:
+* book_id wajib
+* User biasa tidak bisa pinjam untuk user lain
+
+#### Contoh Response Success (201 Created):
+```json
+{
+  "id": 15,
+  "message": "Peminjaman berhasil dibuat"
+}
+```
+Possible Errors:
+
+* 400 Validation Error: Query <2 karakter
+* 404 Not Found: Buku/user tidak ada
+* 403 Forbidden: User biasa mencoba pinjam untuk orang lain
+ 
+### 2. Get All Loans (Admin Only)
+```http
+GET /peminjaman
+```
+#### 📌 Query Parameters
+
+| Parameter     | Type  | Default |Description               |
+|---------------|-------|---------|---------------------------|
+| `page`        | int   | 1       |  Nomor halaman            |
+| `per_page`    | int   | 10      | item per halaman  |
+#### Contoh Response:
+```json
+{
+  "data": [
+    {
+      "id": 15,
+      "user_id": 5,
+      "book_id": 1,
+      "status": "dipinjam"
+    }
+  ],
+  "pagination": {
+    "total_items": 100,
+    "total_pages": 10
+  }
+}
+```
+### 3. Get Loan Details
+```http
+GET /peminjaman/{peminjaman_id}
+```
+Authorization:
+
+* Admin bisa akses semua
+* User hanya bisa akses milik sendiri
+#### Response Success:
+```json
+{
+  "id": 15,
+  "book_id": 1,
+  "user_id": 5,
+  "tanggal_pinjam": "2023-08-15",
+  "tanggal_kembali": null,
+  "status": "dipinjam"
+}
+```
+Possible Errors:
+
+* 403 Forbidden: Mencoba akses data orang lain
+* 404 Not Found: ID peminjaman tidak valid
+### 4. Return Book (Pengembalian)
+```http
+POST /peminjaman/{peminjaman_id}/kembalikan
+```
+Workflow:
+
+* Update status jadi "dikembalikan"
+* Tambah stok buku
+* Hitung denda jika ada
+#### Response Success:
+```json
+{
+  "message": "Buku berhasil dikembalikan",
+  "peminjaman_id": 15,
+  "denda": 0  // Dalam IDR
+}
+```
+#### Contoh cURL:
+```bash
+curl -X POST "https://api.example.com/v1/peminjaman/15/kembalikan" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+### 5. Get User Loans
+```http
+GET /users/{user_id}/peminjaman
+```
+Authorization:
+
+* Admin: Akses semua user
+* User: Hanya akses diri sendiri
+
+#### 📌 Query Parameters
+
+| Parameter     | Type  | Default |Description               |
+|---------------|-------|---------|---------------------------|
+| `page`        | int   | 1       |  Nomor halaman            |
+| `per_page`    | int   | 10      | item per halaman  |
+| `status       | string | -      | dipinjam/dikembalikan|
+
+#### Contoh Response
+```json
+{
+  "data": [
+    {
+      "id": 15,
+      "book_title": "Clean Code",
+      "loan_date": "2023-08-15",
+      "due_date": "2023-09-15"
+    }
+  ]
+}
+```
