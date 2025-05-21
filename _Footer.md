@@ -26,4 +26,17 @@ API untuk sistem manajemen perpustakaan digital dengan fitur:
 
 ```http
 X-API-Version: 1.0.0
+```
+
+## ✨ Key Features
+
+### Core Features
+| Feature               | Description                                  | Example Endpoint           |
+|-----------------------|----------------------------------------------|----------------------------|
+| **📚 Book Management** | Full CRUD operations with advanced filtering | `GET /books?year=2023`     |
+| **🔐 RBAC System**     | Role-Based Access Control (Admin/User)       | `POST /users` (Admin only) |
+| **📊 Real-time Stats** | Live dashboard with book popularity metrics  | `GET /analytics/popular`   |
+| **⚡ High Performance**| Redis caching & connection pooling           | Avg. response: <300ms      |
+| **📄 Audit Logging**   | Track all data changes with timestamps       | `GET /audit-logs`          |
+
 
