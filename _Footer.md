@@ -1,1 +1,1 @@
-// footer
+[⬆ Kembali ke Beranda](https://github.com/lildwagz/LBS_restfulAPI/wiki/home)
