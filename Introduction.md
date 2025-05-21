@@ -2,7 +2,7 @@
 
 ## Daftar Isi
 - [Overview](#-overview)
-- [Authentication](#-authentication)
+- [Authentication](https://github.com/lildwagz/LBS_restfulAPI/wiki/Authentication)
 - [Endpoints](#-endpoints)
   - [Books](#-books)
   - [Loans](#-loans)
