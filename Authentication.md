@@ -59,5 +59,33 @@ curl -X GET "https://api.example.com/v1/users/me" \
 ## Token Expiration
 Token akan kadaluarsa setelah 8 jam. Untuk memperpanjang sesi, user harus login ulang.
 
+| Role       | Permissions                                                                 | Access Level     |
+|------------|-----------------------------------------------------------------------------|------------------|
+| 👑 **Admin**  | 🛠️ Manage all system features<br>👥 CRUD operations for users<br>📚 Manage book inventory<br>- Statistik dan Report | Full Access      |
+| 👤 **User**   | 👀 View book list<br>📥 Borrow books<br>📤 Return books<br>🔍 Search books              | Limited Access   |
 
+## Error Handling
+### 401 Unauthorized
+```bash
+{
+  "error": "Unauthorized",
+  "message": "Missing or invalid token"
+}
+```
+### 403 Forbidden
+```bash
+{
+  "error": "Forbidden",
+  "message": "Insufficient permissions"
+}
+```
 
+## Security Practices
+
+* Simpan token di tempat yang aman
+* Jangan bagikan token ke pihak lain
+* Gunakan password yang kuat (min 8 karakter, kombinasi huruf besar, angka)
+
+## Contoh Implementasi
+
+```bash
