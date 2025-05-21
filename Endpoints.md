@@ -314,3 +314,37 @@ Authorization:
   ]
 }
 ```
+#### 🔒 Permissions Matrix
+
+| Endpoint     |  User     | Admin               |
+|---------------|---------------------|---------------------------|
+| POST /peminjaman |✅           |                   ✅             |
+| GET /peminjaman    | ❌	       |  ✅|
+|GET /peminjaman/{id}	|✅*|✅|
+|POST /peminjaman/{id}/kembalikan	|✅*|✅|
+
+*Hanya untuk data milik sendiri
+
+#### 📌 Contoh Implementasi
+##### Python: Create Loan
+
+```python
+import requests
+
+headers = {"Authorization": "Bearer USER_TOKEN"}
+data = {"book_id": 1}
+
+response = requests.post(
+    "https://api.example.com/v1/peminjaman",
+    json=data,
+    headers=headers
+)
+
+if response.status_code == 201:
+    print("Loan ID:", response.json()["id"])
+```
+#### cURL: Return Book (Admin)
+```bash
+curl -X POST "https://api.example.com/v1/peminjaman/15/kembalikan" \
+  -H "Authorization: Bearer ADMIN_TOKEN"
+```
