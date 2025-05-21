@@ -127,4 +127,3 @@ A: Pastikan user memiliki role yang sesuai untuk mengakses endpoint tersebut
 Q: Lupa password?
 A: Hubungi admin untuk reset password
 
-[⬆ Kembali ke Beranda](https://github.com/lildwagz/LBS_restfulAPI/wiki/home)
