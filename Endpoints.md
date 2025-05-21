@@ -281,7 +281,7 @@ Workflow:
 ```
 #### Contoh cURL:
 ```bash
-curl -X POST "https://api.example.com/v1/peminjaman/15/kembalikan" \
+curl -X POST "https://api.example.com/peminjaman/15/kembalikan" \
   -H "Authorization: Bearer YOUR_TOKEN"
 ```
 ### 5. Get User Loans
@@ -335,7 +335,7 @@ headers = {"Authorization": "Bearer USER_TOKEN"}
 data = {"book_id": 1}
 
 response = requests.post(
-    "https://api.example.com/v1/peminjaman",
+    "https://api.example.com/peminjaman",
     json=data,
     headers=headers
 )
@@ -345,6 +345,6 @@ if response.status_code == 201:
 ```
 #### cURL: Return Book (Admin)
 ```bash
-curl -X POST "https://api.example.com/v1/peminjaman/15/kembalikan" \
+curl -X POST "https://api.example.com/peminjaman/15/kembalikan" \
   -H "Authorization: Bearer ADMIN_TOKEN"
 ```
