@@ -87,5 +87,44 @@ Token akan kadaluarsa setelah 8 jam. Untuk memperpanjang sesi, user harus login 
 * Gunakan password yang kuat (min 8 karakter, kombinasi huruf besar, angka)
 
 ## Contoh Implementasi
+### python
+```bash
+import requests
+
+# Login
+response = requests.post(
+    "https://api.example.com/login",
+    json={"username": "user1", "password": "Pass123!"}
+)
+token = response.json()['token']
+
+# Akses endpoint protected
+headers = {"Authorization": f"Bearer {token}"}
+response = requests.get(
+    "https://api.example.com/users/me",
+    headers=headers
+)
+```
+### Javascript
 
 ```bash
+
+fetch('https://api.example.com/users/me', {
+  method: 'GET',
+  headers: {
+    'Authorization': `Bearer ${localStorage.getItem('token')}`
+  }
+})
+```
+## Troubleshooting
+
+Q: Token tidak bekerja setelah beberapa waktu?
+A: Token telah expired, lakukan login ulang
+
+Q: Mendapat error 403 padahal sudah login?
+A: Pastikan user memiliki role yang sesuai untuk mengakses endpoint tersebut
+
+Q: Lupa password?
+A: Hubungi admin untuk reset password
+
+[⬆ Kembali ke Beranda](https://github.com/lildwagz/LBS_restfulAPI/wiki/home)
